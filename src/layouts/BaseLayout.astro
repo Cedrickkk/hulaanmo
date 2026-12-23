@@ -1,7 +1,8 @@
 ---
 import { ClientRouter } from "astro:transitions";
 import MobileNav from "@/components/layout/MobileNav.astro";
-import Sidebar from "@/components/layout/Sidebar.astro";
+import Header from "@/components/layout/Header.astro";
+import ExternalLinks from "@/components/layout/ExternalLinks.astro";
 import { resolveSeo, siteConfig } from "@/lib/seo";
 import "@/styles/global.css";
 
@@ -37,7 +38,7 @@ const personJsonLd = {
     <meta name="author" content={siteConfig.name} />
     <meta name="keywords" content={siteConfig.keywords.join(", ")} />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#fdfdfb" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="manifest" data-theme-manifest href="/site.webmanifest?v=jcp-6" />
     <link rel="icon" data-theme-favicon data-light-icon="/favicon.ico" data-dark-icon="/favicon-dark.ico" type="image/x-icon" href="/favicon.ico?v=jcp-6" />
     <link rel="icon" data-theme-favicon data-light-icon="/favicon-16x16.png" data-dark-icon="/favicon-dark-16x16.png" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=jcp-6" />
@@ -54,7 +55,7 @@ const personJsonLd = {
         function applyTheme(doc = document) {
           doc.documentElement.dataset.theme = theme;
           doc.querySelector('meta[name="theme-color"]')?.setAttribute(
-            "content", theme === "dark" ? "#1c191f" : "#fdfdfb"
+            "content", theme === "dark" ? "#111111" : "#ffffff"
           );
           doc.querySelector('[data-theme-manifest]')?.setAttribute(
             "href", theme === "dark"
@@ -106,13 +107,7 @@ const personJsonLd = {
     <meta name="twitter:image:alt" content={siteConfig.ogImageAlt} />
 
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Alumni+Sans:ital,wght@0,100..900;1,100..900&family=Geist:wght@100..900&family=Geist+Mono:wght@400..500&display=swap"
-      rel="stylesheet"
-    />
-
+    <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     {
       isHome && (
@@ -122,16 +117,17 @@ const personJsonLd = {
     <ClientRouter />
   </head>
   <body class="font-sans antialiased">
+    <a class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-bg focus:p-4" href="#main">Skip to content</a>
     <MobileNav />
-    <div id="page" class="mx-auto w-full max-w-[1120px] px-6 py-8 md:px-10 md:py-20">
-      <div class="grid grid-cols-1 gap-y-12 md:grid-cols-[260px_1fr] md:gap-x-20">
-        <aside class="hidden md:sticky md:top-20 md:block md:h-fit">
-          <Sidebar />
-        </aside>
-        <main transition:animate="fade" class="min-w-0 animate-fade-in">
-          <slot />
-        </main>
-      </div>
+    <div id="page" class="mx-auto flex min-h-[90svh] w-full max-w-4xl flex-col px-6 md:min-h-screen">
+      <Header />
+      <main id="main" tabindex="-1" transition:animate="fade" class="grow py-12 md:py-20">
+        <slot />
+      </main>
+      <footer class="flex flex-wrap items-center justify-between gap-6 border-t border-line py-row">
+        <p class="hidden text-sm text-muted md:block">growing at my own pace. <br /> always moving forward.</p>
+        <ExternalLinks />
+      </footer>
     </div>
   </body>
 </html>

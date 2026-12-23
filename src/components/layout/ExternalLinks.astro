@@ -18,14 +18,14 @@ const icons: Record<string, { content: string; filled?: boolean }> = {
 };
 ---
 
-<div class="flex flex-col items-start gap-y-3.5">
+<div class="flex flex-wrap items-center gap-x-6 gap-y-3">
   {
     externalLinks.map(({ label, url }) => (
       <a
         href={url}
         target={url.startsWith("mailto:") ? undefined : "_blank"}
         rel="noopener noreferrer"
-        class="flex items-center gap-x-2.5 py-0.5 text-[var(--color-muted)] transition-colors duration-200 hover:text-[var(--color-accent)] focus-visible:text-[var(--color-accent)]"
+        class="ink-link nav-link flex items-center gap-2 py-1"
       >
         <svg
           viewBox="0 0 24 24"
@@ -38,7 +38,7 @@ const icons: Record<string, { content: string; filled?: boolean }> = {
           aria-hidden="true"
           set:html={icons[label].content}
         />
-        <span class="font-mono text-sm tracking-tight">{label}</span>
+        <span class="text-sm">{label}</span>
       </a>
     ))
   }

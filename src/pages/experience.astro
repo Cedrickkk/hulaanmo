@@ -8,18 +8,18 @@ import { experience } from "@/data/experience";
   title="Experience"
   description="Professional full-stack web development roles held by John Cedric Panti."
 >
-  <div class="space-y-6">
+  <div class="page">
     <PageHeading title="Experience" />
-    <p class="max-w-[65ch] text-sm text-[var(--color-muted)]">
+    <p class="page-intro">
       A look at the roles I've taken on and the work I've done along the way.
     </p>
-    <ul class="experience-timeline">
+    <ul class="page-content experience-timeline">
       {
-        experience.map(({ role, company, type, period, bullets }) => (
+        experience.map(({ role, company, period, bullets }) => (
           <li class="timeline-entry flex flex-col gap-y-1.5">
             <div class="flex items-baseline justify-between gap-x-4">
               <div class="flex flex-col items-start gap-x-1">
-                <p class="text-base font-medium">{role}</p>
+                <p class="entry-title">{role}</p>
                 <div class="flex items-center">
                   {company && (
                     <p class="text-sm">
@@ -27,16 +27,15 @@ import { experience } from "@/data/experience";
                       {/* &nbsp; &middot; &nbsp; */}
                     </p>
                   )}
-                  { /* <p class="text-sm italic">{type}</p> */}
                 </div>
-                <p class="text-xs tabular-nums md:hidden">{period}</p>
+                <p class="metadata md:hidden">{period}</p>
               </div>
-              <p class="hidden shrink-0 text-xs tabular-nums md:block">
+              <p class="hidden shrink-0 metadata md:block">
                 {period}
               </p>
             </div>
             {bullets.length > 0 && (
-              <ul class="ml-4 list-disc space-y-1 text-sm">
+              <ul class="ml-4 list-disc space-y-2 text-base text-muted">
                 {bullets.map((b) => (
                   <li>{b}</li>
                 ))}
@@ -53,7 +52,7 @@ import { experience } from "@/data/experience";
   .timeline-entry {
     position: relative;
     padding-left: 1.75rem;
-    padding-bottom: 2.25rem;
+    padding-bottom: var(--spacing-row);
   }
 
   .timeline-entry::before {
@@ -63,15 +62,15 @@ import { experience } from "@/data/experience";
     top: .6rem;
     width: .5rem;
     height: .5rem;
-    border: 1px solid var(--color-accent-soft);
+    border: 1px solid var(--color-control);
     border-radius: 50%;
     background: var(--color-bg);
     z-index: 1;
   }
 
   .timeline-entry:first-child::before {
-    border-color: var(--color-accent);
-    background: var(--color-accent);
+    border-color: var(--color-fg);
+    background: var(--color-fg);
   }
 
   .timeline-entry:not(:last-child)::after {
@@ -81,7 +80,7 @@ import { experience } from "@/data/experience";
     top: .85rem;
     bottom: -.85rem;
     width: 1px;
-    background: color-mix(in oklab, var(--color-accent) 24%, transparent);
+    background: var(--color-line);
   }
 
   .timeline-entry:last-child { padding-bottom: 0; }

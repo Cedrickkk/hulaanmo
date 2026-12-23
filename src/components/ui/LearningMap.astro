@@ -42,7 +42,7 @@ const topics = [
   .learning-map {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    padding-block: 1rem .5rem;
+    padding-block: .25rem;
     list-style: none;
   }
 
@@ -54,17 +54,18 @@ const topics = [
     left: 4.5rem;
     right: .5rem;
     height: 1px;
-    background: color-mix(in oklab, var(--color-accent) 24%, transparent);
+    background: var(--color-line);
   }
   .topic:last-child::after { display: none; }
   .topic-graphic { width: 4rem; height: 4rem; margin-bottom: 1rem; }
-  .topic-symbol { width: 100%; height: 100%; color: var(--color-accent); }
-  .topic-title { font-size: .875rem; font-weight: 500; color: var(--color-fg); }
+  .topic-symbol { width: 100%; height: 100%; color: var(--color-fg); }
+  .topic-title { font-size: var(--text-base); font-weight: var(--font-weight-subhead); letter-spacing: var(--tracking-tight); color: var(--color-fg); }
   .topic-note {
-    max-width: 19ch;
+    max-width: 27ch;
+    text-wrap: pretty;
     margin-top: .375rem;
-    font-size: .75rem;
-    line-height: 1.7;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
     color: var(--color-muted);
   }
 

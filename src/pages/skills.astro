@@ -8,20 +8,20 @@ import { skills } from "@/data/skill";
   title="Skills"
   description="Technologies John Cedric Panti has worked with across professional experience and personal projects."
 >
-  <div class="space-y-6">
+  <div class="page">
     <PageHeading title="Skills" />
-    <p class="max-w-[65ch] text-sm text-[var(--color-muted)]">
+    <p class="page-intro">
       Technologies I've worked with across my professional experience and
       personal projects.
     </p>
-    <div>
+    <div class="page-content divide-y divide-line">
       {
         skills.map(({ label, items }) => (
-          <div class="space-y-1.5 py-4 first:pt-0">
-            <p class="font-mono text-xs tracking-[0.15em] text-[var(--color-muted)] uppercase">
+          <div class="space-y-1.5 py-row first:pt-0">
+            <p class="section-label">
               {label}
             </p>
-            <p class="text-sm">{items}</p>
+            <p class="text-base">{items}</p>
           </div>
         ))
       }

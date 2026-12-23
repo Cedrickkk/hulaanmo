@@ -52,26 +52,26 @@ const monthLabels = weeks.map((week, i) => {
 });
 
 const levelClass: Record<number, string> = {
-  0: "bg-[var(--color-fg)]/[0.07]",
-  1: "bg-[var(--color-accent)]/25",
-  2: "bg-[var(--color-accent)]/45",
-  3: "bg-[var(--color-accent)]/70",
-  4: "bg-[var(--color-accent)]",
+  0: "bg-fg/[0.07]",
+  1: "bg-fg/55",
+  2: "bg-fg/70",
+  3: "bg-fg/85",
+  4: "bg-fg",
 };
 ---
 
 {
   contributions.length > 0 && (
     <div class="space-y-3">
-      <p class="text-sm text-[var(--color-muted)]">
-        <span class="font-medium text-[var(--color-fg)]">{total.toLocaleString()}</span>{" "}
+      <p class="text-sm text-muted">
+        <span class="font-medium tabular-nums text-fg">{total.toLocaleString()}</span>{" "}
         contributions in the last year
       </p>
       <div class="overflow-x-auto pb-1">
         <div class="inline-flex flex-col gap-y-1">
           <div class="flex gap-x-[3px]">
             {weeks.map((_, i) => (
-              <div class="w-[11px] shrink-0 font-mono text-xs tracking-tight text-[var(--color-muted)] uppercase">
+              <div class="w-[11px] shrink-0 font-mono text-xs tracking-tight text-muted uppercase">
                 {monthLabels[i]}
               </div>
             ))}

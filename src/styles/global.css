@@ -1,65 +1,47 @@
 @import "tailwindcss";
 
-
-/* Animate inherited palette tokens together, including borders and charts. */
-@property --color-bg {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #fdfdfb;
+@font-face {
+  font-family: Geist;
+  src: url("/fonts/geist.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
 }
 
-@property --color-fg {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #333333;
-}
-
-@property --color-muted {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #4a4a4a;
-}
-
-@property --color-accent {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: oklch(49% 0.08 188);
-}
-
-@property --color-accent-soft {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: oklch(65% 0.065 188);
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/geist-mono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
 }
 
 @theme {
-  --font-display: "Alumni Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Geist", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
-}
-
-:root {
-  --paper: #fdfdfb;
-  --ink: #333333;
-  --ink-soft: #4a4a4a;
-  --teal: oklch(49% 0.08 188);
-  --teal-soft: oklch(65% 0.065 188);
-
-  --color-bg: var(--paper);
-  --color-fg: var(--ink);
-  --color-muted: var(--ink-soft);
-  --color-accent: var(--teal);
-  --color-accent-soft: var(--teal-soft);
-
-  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-@theme inline {
-  --color-bg: var(--color-bg);
-  --color-fg: var(--color-fg);
-  --color-muted: var(--color-muted);
-  --color-accent: var(--color-accent);
-  --color-accent-soft: var(--color-accent-soft);
+  --font-sans: Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "Geist Mono", SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+  --text-xs: .75rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: .875rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1rem;
+  --text-base--line-height: 1.625;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.4;
+  --text-title: clamp(1.875rem, 1.625rem + 1.4vw, 2.5rem);
+  --text-lead: clamp(.9375rem, .9rem + .15vw, 1rem);
+  --text-section: clamp(1.125rem, 1rem + .6vw, 1.375rem);
+  --tracking-display: -.038em;
+  --tracking-body: -.012em;
+  --font-weight-display: 550;
+  --font-weight-subhead: 550;
+  --spacing-section: clamp(2.25rem, 6vw, 3rem);
+  --spacing-row: clamp(1.25rem, 3vw, 2rem);
+  --radius-frame: .125rem;
+  --ease-smooth: cubic-bezier(.4, 0, .2, 1);
+  --color-bg: #fff;
+  --color-surface: #f7f7f7;
+  --color-fg: #111;
+  --color-muted: #555;
+  --color-line: #e5e5e5;
+  --color-control: #767676;
 }
 
 html {
@@ -67,14 +49,81 @@ html {
   background: var(--color-bg);
 }
 
-/* Dusk shadows, peach sky, and warm highlights from the sunset portrait. */
 html[data-theme="dark"] {
   color-scheme: dark;
-  --color-bg: #1c191f;
-  --color-fg: #f5e9df;
-  --color-muted: #c6b3b0;
-  --color-accent: #f2ae8f;
-  --color-accent-soft: #d99b9e;
+  --color-bg: #111;
+  --color-surface: #1c1c1c;
+  --color-fg: #fafafa;
+  --color-muted: #bdbdbd;
+  --color-line: #363636;
+  --color-control: #949494;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  letter-spacing: var(--tracking-body);
+  line-height: var(--text-base--line-height);
+}
+
+@layer components {
+  .page-title {
+    @apply font-sans text-title tracking-display;
+    line-height: 1.06;
+    text-wrap: balance;
+    font-weight: var(--font-weight-display);
+  }
+  .page-intro {
+    @apply mt-3 max-w-[64ch] text-lead leading-relaxed text-muted;
+    text-wrap: balance;
+  }
+  .page-content {
+    @apply mt-section border-t border-line pt-row;
+  }
+  .section-label {
+    @apply font-sans text-section tracking-tight leading-tight;
+    font-weight: var(--font-weight-subhead);
+    text-wrap: balance;
+  }
+  .entry-title {
+    @apply text-base font-subhead tracking-tight;
+    text-wrap: pretty;
+  }
+  .metadata {
+    @apply font-mono text-xs tracking-normal tabular-nums text-muted;
+  }
+  .ink-link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .25em;
+    text-decoration-color: var(--color-control);
+    text-decoration-skip-ink: auto;
+  }
+  .nav-link {
+    @apply text-muted font-medium;
+    text-decoration-color: transparent;
+  }
+  .ink-link:is(:hover, :focus-visible, [aria-current="page"]) {
+    color: var(--color-fg);
+    text-decoration-color: currentColor;
+  }
+  .menu-link:is(:hover, :focus-visible, [aria-current="page"]) {
+    @apply text-fg;
+  }
+  .menu-link[aria-current="page"] {
+    @apply font-semibold;
+  }
+  .ink-link:active { color: var(--color-muted); }
+}
+
+::selection {
+  background: var(--color-fg);
+  color: var(--color-bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-fg);
+  outline-offset: 4px;
 }
 
 /* Both portraits share one fixed square, so fading never shifts the layout. */
@@ -90,6 +139,7 @@ html[data-theme="dark"] {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: grayscale(1);
 }
 
 .theme-avatar-light {
@@ -113,61 +163,8 @@ html[data-theme="dark"] .theme-avatar-dark {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html.theme-motion {
-    transition:
-      --color-bg 1000ms var(--ease-smooth),
-      --color-fg 1000ms var(--ease-smooth),
-      --color-muted 1000ms var(--ease-smooth),
-      --color-accent 1000ms var(--ease-smooth),
-      --color-accent-soft 1000ms var(--ease-smooth);
-  }
-
   html.theme-motion .theme-avatar img {
-    transition: opacity 900ms var(--ease-smooth), transform 1200ms var(--ease-smooth);
-  }
-}
-
-body {
-  background: var(--color-bg);
-  color: var(--color-fg);
-}
-
-.ink-link {
-  text-decoration-line: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 3px;
-  transition: text-decoration-color 0.2s var(--ease-smooth);
-}
-
-.ink-link:hover,
-.ink-link:focus-visible,
-.ink-link.is-active {
-  text-decoration-color: currentColor;
-}
-
-::selection {
-  background: var(--color-accent);
-  color: var(--color-bg);
-}
-
-a:focus-visible,
-button:focus-visible {
-  outline: 1px solid var(--color-accent);
-  outline-offset: 3px;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .animate-fade-in {
-    animation: fade-in 0.4s var(--ease-smooth) forwards;
-  }
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
+    transition: opacity 200ms var(--ease-smooth), transform 300ms var(--ease-smooth);
   }
 }
 

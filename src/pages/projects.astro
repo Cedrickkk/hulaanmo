@@ -9,13 +9,13 @@ import { projects } from "@/data/project";
   title="Projects"
   description="A mix of academic and side projects by John Cedric Panti — Java, Spring Boot, React, and Laravel."
 >
-  <div class="space-y-6">
+  <div class="page">
     <PageHeading title="Projects" />
-    <p class="max-w-[65ch] text-sm text-[var(--color-muted)]">
+    <p class="page-intro">
       A mix of side projects and small experiments. Each one helped me apply what I was
       learning and explore different technologies.
     </p>
-    <ul class="project-list">
+    <ul class="page-content project-list">
       {
         projects.map((project) => (
           <ProjectRow {...project} />

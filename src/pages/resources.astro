@@ -15,15 +15,15 @@ const sections = [
   title="Resources"
   description="Books, courses, and resources John Cedric Panti is exploring to deepen backend and AI engineering knowledge."
 >
-  <div class="space-y-6">
+  <div class="page">
     <PageHeading title="Resources" />
-    <p class="max-w-[65ch] text-sm leading-relaxed text-[var(--color-muted)]">
+    <p class="page-intro">
       These are the books and resources I'm exploring as I learn more about AI engineering, Java, Python, System Design, and Software Architecture.
     </p>
-    <div class="space-y-8">
+    <div class="page-content space-y-section">
       {sections.map(({ label, resources }) => (
-        <section class="space-y-4 first:mt-8" aria-label={label}>
-          <h2 class="font-mono text-xs tracking-[0.15em] text-[var(--color-muted)] uppercase">
+        <section class="space-y-row" aria-label={label}>
+          <h2 class="section-label">
             {label}
           </h2>
           <ul>
