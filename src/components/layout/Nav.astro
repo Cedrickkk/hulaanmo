@@ -9,7 +9,7 @@ const { compact = false } = Astro.props;
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 
-<nav class:list={["flex items-start text-sm", compact ? "flex-col gap-2" : "flex-wrap gap-6"]}>
+<nav class:list={["flex items-start text-sm", compact ? "flex-col" : "flex-wrap gap-6"]}>
   {navigation.map(({ path, label }) => (
     <a href={path} aria-current={currentPath === path ? "page" : undefined} class="menu-link nav-link capitalize py-1">
       {label}
