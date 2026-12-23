@@ -15,7 +15,7 @@ import { projects } from "@/data/project";
       A mix of side projects and small experiments. Each one helped me apply what I was
       learning and explore different technologies.
     </p>
-    <ul>
+    <ul class="project-list">
       {
         projects.map((project) => (
           <ProjectRow {...project} />
@@ -24,3 +24,7 @@ import { projects } from "@/data/project";
     </ul>
   </div>
 </BaseLayout>
+
+<style>
+  .project-list { container: projects / inline-size; }
+</style>

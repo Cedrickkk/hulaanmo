@@ -1,37 +1,30 @@
 ---
-import TechTag from "@/components/ui/TechTag.astro";
-
 type Props = {
   name: string;
   description: string;
   tech: string[];
   link: string;
-  preview?: { src: string; alt: string; caption: string; width: number; height: number };
+  preview?: { src: string; alt: string; caption?: string; width: number; height: number };
 };
 
-const { name, description, tech, link, preview } = Astro.props;
+const { name, description, link, preview } = Astro.props;
 const isExternal = Boolean(link) && link !== "#";
 ---
 
-<li class="flex flex-col gap-y-2 py-6 first:pt-0">
-  {isExternal ? (
-  <a
-    href={link}
-    target={isExternal ? "_blank" : undefined}
-    rel={isExternal ? "noopener noreferrer" : undefined}
-    aria-disabled={isExternal ? undefined : "true"}
-    class={`text-base font-medium ${isExternal ? "ink-link" : "pointer-events-none"}`}
-  >
-    {name}
-  </a>
-  ) : <p class="text-base font-medium">{name}</p>}
-  <p class="text-sm">{description}</p>
-  <div class="flex flex-wrap gap-1.5 pt-1">
-    {tech.map((item) => <TechTag label={item} />)}
+<li class:list={["project-row", { "has-preview": Boolean(preview) }]}>
+  <div class="project-details">
+    <h2 class="text-base font-medium leading-snug">
+      {isExternal ? (
+        <a href={link} target="_blank" rel="noopener noreferrer" class="ink-link">
+          {name}
+        </a>
+      ) : name}
+    </h2>
+    <p class="text-sm">{description}</p>
   </div>
   {preview && (
     <figure class="project-preview">
-      <div class="preview-frame">
+      <a class="preview-frame" href={preview.src} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size preview of ${name} (opens in a new tab)`}>
         <img
           src={preview.src}
           alt={preview.alt}
@@ -40,21 +33,45 @@ const isExternal = Boolean(link) && link !== "#";
           loading="lazy"
           decoding="async"
         />
-      </div>
+      </a>
       {preview.caption && <figcaption>{preview.caption}</figcaption>}
     </figure>
   )}
 </li>
 
 <style>
-  .project-preview { margin-top: 1rem; margin-bottom: .5rem; }
-  .preview-frame {
-    overflow: hidden;
-    border: 1px solid color-mix(in oklab, var(--color-accent) 18%, transparent);
-    border-radius: 3px;
-    background: white;
+  .project-row {
+    display: grid;
+    gap: 1rem 1.75rem;
+    padding-block: 1.75rem;
+    align-items: start;
   }
-  .preview-frame img { display: block; width: 100%; height: auto; }
+  .project-row:first-child { padding-top: 0; }
+  .project-row:last-child { padding-bottom: 0; }
+  .project-details { display: grid; gap: .625rem; min-width: 0; }
+  .project-preview { width: 100%; max-width: 280px; margin: 0; }
+  .preview-frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 4 / 3;
+    padding: .75rem;
+    overflow: hidden;
+    border-radius: 8px;
+    background:
+      radial-gradient(ellipse at 15% 0%, color-mix(in oklab, var(--color-accent) 12%, transparent), transparent 75%),
+      color-mix(in oklab, var(--color-fg) 3%, var(--color-bg));
+  }
+  .preview-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 6px color-mix(in oklab, var(--color-fg) 10%, transparent));
+  }
+  .preview-frame:hover {
+    background-color: color-mix(in oklab, var(--color-accent) 8%, var(--color-bg));
+  }
   figcaption {
     margin-top: .625rem;
     font-family: var(--font-mono);
@@ -62,5 +79,8 @@ const isExternal = Boolean(link) && link !== "#";
     line-height: 1.6;
     letter-spacing: .025em;
     color: var(--color-muted);
+  }
+  @container projects (min-width: 560px) {
+    .has-preview { grid-template-columns: minmax(0, 1fr) 200px; }
   }
 </style>
