@@ -4,15 +4,14 @@ type Props = {
   description: string;
   tech: string[];
   link: string;
-  preview?: { src: string; alt: string; caption?: string; width: number; height: number };
 };
 
-const { name, description, link, preview } = Astro.props;
+const { name, description, link } = Astro.props;
 const isExternal = Boolean(link) && link !== "#";
 ---
 
-<li class:list={["project-row", { "has-preview": Boolean(preview) }]}>
-  <div class="project-details">
+<li class="list-row">
+  <div class="project-details space-y-1">
     <h2 class="entry-title">
       {isExternal ? (
         <a href={link} target="_blank" rel="noopener noreferrer" class="ink-link">
@@ -20,67 +19,13 @@ const isExternal = Boolean(link) && link !== "#";
         </a>
       ) : name}
     </h2>
-    <p class="text-base text-muted">{description}</p>
+    <p class="text-sm text-muted">{description}</p>
   </div>
-  {preview && (
-    <figure class="project-preview">
-      <a class="preview-frame" href={preview.src} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size preview of ${name} (opens in a new tab)`}>
-        <img
-          src={preview.src}
-          alt={preview.alt}
-          width={preview.width}
-          height={preview.height}
-          loading="lazy"
-          decoding="async"
-        />
-      </a>
-      {preview.caption && <figcaption>{preview.caption}</figcaption>}
-    </figure>
-  )}
 </li>
 
 <style>
-  .project-row {
-    display: grid;
-    gap: 1rem var(--spacing-row);
-    padding-block: var(--spacing-row);
-    align-items: start;
-  }
-  .project-row:not(:first-child) { border-top: 1px solid var(--color-line); }
-  .project-row:first-child { padding-top: 0; }
-  .project-row:last-child { padding-bottom: 0; }
-  .project-details { display: grid; gap: .625rem; min-width: 0; }
-  .project-preview { width: 100%; max-width: 280px; margin: 0; }
-  .preview-frame {
-    display: block;
-    position: relative;
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-    border-radius: var(--radius-frame);
-    border: 1px solid var(--color-control);
-    background: var(--color-surface);
-  }
-  .preview-frame img {
-    display: block;
-    position: absolute;
-    inset: .75rem;
-    width: calc(100% - 1.5rem);
-    height: calc(100% - 1.5rem);
-    object-fit: contain;
-  }
-  .preview-frame:is(:hover, :focus-visible) {
-    border-color: var(--color-fg);
-    background: var(--color-line);
-  }
-  figcaption {
-    margin-top: .5rem;
-    font-family: var(--font-mono);
-    letter-spacing: normal;
-    font-size: var(--text-xs);
-    line-height: var(--text-xs--line-height);
-    color: var(--color-muted);
-  }
-  @container projects (min-width: 560px) {
-    .has-preview { grid-template-columns: minmax(0, 1fr) minmax(200px, 32%); }
+  .project-details {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 </style>
