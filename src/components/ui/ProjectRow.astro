@@ -4,28 +4,95 @@ type Props = {
   description: string;
   tech: string[];
   link: string;
+  preview?: { src: string; alt: string; width: number; height: number };
 };
 
-const { name, description, link } = Astro.props;
+const { name, description, link, preview } = Astro.props;
 const isExternal = Boolean(link) && link !== "#";
 ---
 
-<li class="list-row">
-  <div class="project-details space-y-1">
+<li class="list-row project-row">
+  <div class:list={["project-heading", { "has-preview": preview }]}>
+    {preview && (
+      <a class="project-thumbnail" href={preview.src} target="_blank" rel="noopener noreferrer"
+        aria-label={`Open full-size preview of ${name} (opens in a new tab)`}>
+        <img src={preview.src} alt={preview.alt} width={preview.width} height={preview.height}
+          loading="lazy" decoding="async" />
+      </a>
+    )}
     <h2 class="entry-title">
       {isExternal ? (
-        <a href={link} target="_blank" rel="noopener noreferrer" class="ink-link">
-          {name}
+        <a href={link} target="_blank" rel="noopener noreferrer" class="project-link">
+          {name}<span class="project-arrow" aria-hidden="true">↗</span>
         </a>
       ) : name}
     </h2>
-    <p class="text-sm text-muted">{description}</p>
   </div>
+  <p class="project-description text-sm text-muted">{description}</p>
 </li>
 
 <style>
-  .project-details {
-    min-width: 0;
+  .project-row {
+    gap: .375rem 1.5rem;
+    padding-block: 1rem;
     overflow-wrap: anywhere;
+  }
+
+  .project-heading {
+    min-width: 0;
+  }
+
+  .project-heading.has-preview {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    align-items: start;
+    gap: .75rem;
+  }
+
+  .project-thumbnail {
+    display: grid;
+    place-items: center;
+    height: 2.625rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-frame);
+    background: var(--color-surface);
+  }
+
+  .project-thumbnail img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+  }
+
+  @media (max-width: 400px) {
+    .project-heading.has-preview { grid-template-columns: 2.75rem minmax(0, 1fr); }
+    .project-thumbnail { height: 2.125rem; }
+  }
+
+  .project-link {
+    text-underline-offset: .25em;
+  }
+
+  .project-link:is(:hover, :focus-visible) {
+    text-decoration: underline;
+  }
+
+  .project-arrow {
+    margin-inline-start: .375rem;
+    font-weight: 400;
+    color: var(--color-muted);
+  }
+
+  .project-description {
+    max-width: 62ch;
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 48rem) {
+    .project-row {
+      grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+      align-items: start;
+    }
   }
 </style>
