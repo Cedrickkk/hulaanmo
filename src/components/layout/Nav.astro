@@ -2,14 +2,14 @@
 import { navigation } from "@/lib/nav";
 
 type Props = {
-  size?: "sm" | "lg";
+  compact?: boolean;
 };
 
-const { size = "sm" } = Astro.props;
+const { compact = false } = Astro.props;
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 
-<nav class:list={["flex items-start", size === "lg" ? "flex-col gap-3 text-base" : "flex-wrap gap-6 text-sm"]}>
+<nav class:list={["flex items-start text-sm", compact ? "flex-col gap-2" : "flex-wrap gap-6"]}>
   {navigation.map(({ path, label }) => (
     <a href={path} aria-current={currentPath === path ? "page" : undefined} class="menu-link nav-link capitalize py-1">
       {label}

@@ -1,5 +1,4 @@
 ---
-import ThemeAvatar from "@/components/ui/ThemeAvatar.astro";
 import Nav from "@/components/layout/Nav.astro";
 import ExternalLinks from "@/components/layout/ExternalLinks.astro";
 import { profile } from "@/lib/profile";
@@ -10,8 +9,7 @@ import { profile } from "@/lib/profile";
     class="flex items-center justify-between px-6 py-4"
     style="padding-top: max(1rem, env(safe-area-inset-top));"
   >
-    <a href="/" class="flex items-center gap-2.5">
-      <ThemeAvatar name={profile.name} size={28} />
+    <a href="/" class="block">
       <span class="entry-title">{profile.name}</span>
     </a>
     <button
@@ -30,17 +28,17 @@ import { profile } from "@/lib/profile";
   </div>
   <div
     id="mobile-nav-panel"
-    class="absolute inset-0 flex min-h-0 flex-col gap-8 overflow-y-auto bg-bg px-6 pt-2 opacity-0 pointer-events-none transition-opacity motion-reduce:transition-none duration-[300ms] ease-[var(--ease-smooth)]"
+    class="absolute inset-0 flex min-h-0 flex-col gap-6 overflow-y-auto bg-bg px-6 pt-2 opacity-0 pointer-events-none transition-opacity motion-reduce:transition-none duration-[300ms] ease-[var(--ease-smooth)]"
     style="padding-bottom: max(2rem, env(safe-area-inset-bottom));"
     inert
   >
-    <div class="space-y-0.5">
-      <p class="text-sm font-medium text-fg">{profile.role}</p>
+    <div class="space-y-2">
+      <p class="text-xs font-medium text-fg">{profile.role}</p>
+      <p class="max-w-[65ch] text-sm text-muted">
+        <span class="italic">growing at my own pace. <br /> always moving forward</span>
+      </p>
     </div>
-     <p class="max-w-[65ch] text-sm leading-relaxed text-muted">
-      <span class="italic">growing at my own pace. <br /> always moving forward</span>
-    </p>
-    <Nav size="lg" />
+    <Nav compact />
     <ExternalLinks />
   </div>
 </div>
