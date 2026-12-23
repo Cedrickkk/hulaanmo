@@ -2,7 +2,6 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import PageHeading from "@/components/ui/PageHeading.astro";
 import LearningMap from "@/components/ui/LearningMap.astro";
-import TechStack from "@/components/ui/TechStack.astro";
 import { about } from "@/lib/profile";
 ---
 
@@ -13,21 +12,9 @@ import { about } from "@/lib/profile";
       {about.introduction}
     </p>
 
-    <div class="page-content space-y-section">
-      <div class="space-y-5">
-        <h2 class="section-label">
-          Currently exploring
-        </h2>
-        <LearningMap />
-      </div>
-
-      <div class="space-y-5">
-        <h2 class="section-label">
-          Technology stack
-        </h2>
-        <TechStack />
-      </div>
-     
-    </div>
+    <section class="page-content space-y-5">
+      <h2 class="section-label">Currently exploring</h2>
+      <LearningMap />
+    </section>
   </div>
 </BaseLayout>
