@@ -39,11 +39,11 @@ const personJsonLd = {
     <meta name="keywords" content={siteConfig.keywords.join(", ")} />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#ffffff" />
-    <link rel="manifest" data-theme-manifest href="/site.webmanifest?v=jcp-6" />
-    <link rel="icon" data-theme-favicon data-light-icon="/favicon.ico" data-dark-icon="/favicon-dark.ico" type="image/x-icon" href="/favicon.ico?v=jcp-6" />
-    <link rel="icon" data-theme-favicon data-light-icon="/favicon-16x16.png" data-dark-icon="/favicon-dark-16x16.png" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=jcp-6" />
-    <link rel="icon" data-theme-favicon data-light-icon="/favicon-32x32.png" data-dark-icon="/favicon-dark-32x32.png" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=jcp-6" />
-    <link rel="apple-touch-icon" data-theme-favicon data-light-icon="/apple-touch-icon.png" data-dark-icon="/apple-touch-icon-dark.png" sizes="180x180" href="/apple-touch-icon.png?v=jcp-6" />
+    <link rel="manifest" data-theme-manifest href="/site.webmanifest?v=jcp-7" />
+    <link rel="icon" data-theme-favicon data-light-icon="/favicon.ico" data-dark-icon="/favicon-dark.ico" type="image/x-icon" href="/favicon.ico?v=jcp-7" />
+    <link rel="icon" data-theme-favicon data-light-icon="/favicon-16x16.png" data-dark-icon="/favicon-dark-16x16.png" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=jcp-7" />
+    <link rel="icon" data-theme-favicon data-light-icon="/favicon-32x32.png" data-dark-icon="/favicon-dark-32x32.png" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=jcp-7" />
+    <link rel="apple-touch-icon" data-theme-favicon data-light-icon="/apple-touch-icon.png" data-dark-icon="/apple-touch-icon-dark.png" sizes="180x180" href="/apple-touch-icon.png?v=jcp-7" />
     <script is:inline>
       (() => {
         if (window.__portfolioThemeReady) return;
@@ -59,13 +59,13 @@ const personJsonLd = {
           );
           doc.querySelector('[data-theme-manifest]')?.setAttribute(
             "href", theme === "dark"
-              ? "/site-dark.webmanifest?v=jcp-6"
-              : "/site.webmanifest?v=jcp-6"
+              ? "/site-dark.webmanifest?v=jcp-7"
+              : "/site.webmanifest?v=jcp-7"
           );
           doc.querySelectorAll('[data-theme-favicon]').forEach((favicon) => {
             const faviconHref = favicon.getAttribute(
               theme === "dark" ? "data-dark-icon" : "data-light-icon"
-            ) + "?v=jcp-6";
+            ) + "?v=jcp-7";
             if (favicon.getAttribute("href") !== faviconHref) {
               // Refresh every variant together so the browser cannot pick a stale light icon.
               const updatedFavicon = favicon.cloneNode(true);
