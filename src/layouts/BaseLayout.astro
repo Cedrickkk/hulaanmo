@@ -114,14 +114,22 @@ const personJsonLd = {
         <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} is:inline />
       )
     }
-    <ClientRouter />
+    <script is:inline>
+      if (document.readyState === "loading") {
+        document.documentElement.setAttribute("data-initial-page", "");
+        document.addEventListener("astro:before-preparation", () => {
+          document.documentElement.removeAttribute("data-initial-page");
+        }, { once: true });
+      }
+    </script>
+    <ClientRouter fallback="animate" />
   </head>
   <body class="font-sans antialiased">
     <a class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-bg focus:p-4" href="#main">Skip to content</a>
     <MobileNav />
     <div id="page" class="mx-auto flex min-h-[90svh] w-full max-w-4xl flex-col px-6 md:min-h-screen">
       <Header />
-      <main id="main" tabindex="-1" transition:animate="fade" class="grow py-12 md:py-20">
+      <main id="main" tabindex="-1" class="grow py-12 md:py-20">
         <slot />
       </main>
       <footer class="flex flex-wrap items-center justify-between gap-6 border-t border-line py-row">

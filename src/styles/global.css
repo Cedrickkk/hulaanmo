@@ -208,3 +208,98 @@ html[data-theme="dark"] .theme-avatar-dark {
     transition: none;
   }
 }
+
+/* Stagger the first-load reveal across the header and main content. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-initial-page] #page > header,
+  html[data-initial-page] #page > footer,
+  html[data-initial-page] #mobile-nav-toggle,
+  html[data-initial-page] .mobile-nav-bar > a,
+  html[data-initial-page] #main > .page > * {
+    animation: initial-reveal 850ms cubic-bezier(.2, .7, .2, 1) var(--reveal-delay, 0ms) backwards;
+  }
+
+  html[data-initial-page] #page > header,
+  html[data-initial-page] #page > footer,
+  html[data-initial-page] #mobile-nav-toggle,
+  html[data-initial-page] .mobile-nav-bar > a,
+  html[data-initial-page] #main > .page > :first-child,
+  html[data-initial-page] #main > .page > .page-intro {
+    animation-name: initial-reveal, initial-unblur;
+  }
+
+  html[data-initial-page] #main > .page > * {
+    --reveal-delay: 120ms;
+  }
+
+  html[data-initial-page] #main > .page > :nth-child(2) {
+    --reveal-delay: 200ms;
+  }
+
+  html[data-initial-page] #main > .page > :nth-child(n + 3) {
+    --reveal-delay: 280ms;
+  }
+
+  html[data-initial-page] #page > footer {
+    --reveal-delay: 360ms;
+  }
+}
+
+@keyframes initial-reveal {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+@keyframes initial-unblur {
+  from { filter: blur(10px); }
+  to { filter: blur(0); }
+}
+
+/* Keep the site chrome visible and animate only the incoming route content. */
+html[data-astro-transition] #main {
+  view-transition-name: route-content;
+}
+
+html[data-astro-transition]::view-transition-group(root),
+html[data-astro-transition]::view-transition-group(mobile-header),
+html[data-astro-transition]::view-transition-group(route-content),
+html[data-astro-transition]::view-transition-new(root),
+html[data-astro-transition]::view-transition-new(mobile-header) {
+  animation: none;
+}
+
+html[data-astro-transition]::view-transition-old(root),
+html[data-astro-transition]::view-transition-old(mobile-header),
+html[data-astro-transition]::view-transition-old(route-content) {
+  display: none;
+}
+
+html[data-astro-transition]::view-transition-group(mobile-header) {
+  z-index: 1;
+}
+
+html[data-astro-transition]::view-transition-new(route-content),
+html[data-astro-transition-fallback="new"] #main {
+  animation: page-enter 180ms var(--ease-smooth) backwards;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0.7;
+    translate: 0 3px;
+  }
+}
+
+@keyframes page-enter-reduced {
+  from { opacity: 0.85; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-initial-page] #main,
+  html[data-astro-transition]::view-transition-new(route-content),
+  html[data-astro-transition-fallback="new"] #main {
+    animation: page-enter-reduced 90ms ease-out backwards;
+  }
+}
